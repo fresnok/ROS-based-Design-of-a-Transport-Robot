@@ -1,0 +1,13 @@
+<!--imu ros 驱动-->
+<launch>
+	
+    <!-- usb_cam -->
+    <node pkg="j2_driver" type="usb_cam.py" name="usb_cam" output="screen">
+    </node>
+
+    <!-- circle_detect -->
+    <node pkg="gogogo" type="color_debug.py" name="color_debug" output="screen">
+        <param name="color"               type = "str"    value="green"/>
+    </node>
+
+</launch>

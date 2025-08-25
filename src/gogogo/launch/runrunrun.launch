@@ -1,0 +1,46 @@
+<!--imu ros 驱动-->
+<launch>
+	
+    <arg name="type" default="normal" doc="type [normal, modbus, hmodbus, can, hcan]"/>
+
+    <!-- imu 对应 python 文件 -->
+    <node pkg="wit_ros_imu" type="wit_$(arg type)_ros.py" name="imu" output="screen">
+        <!--<param name="port"               type = "str"    value="/dev/ttyUSB1"/>-->
+        <param name="port"               type = "str"    value="/dev/ttyTHS1"/>
+        <param name="baud"               type = "int"    value="115200"/>
+    </node>
+    
+	<!-- 设置陀螺仪 -->
+    <node pkg="wit_ros_imu" type="wit_imu_set.py" name="Set" output="screen">
+    </node>
+
+    <!-- usb_cam -->
+    <node pkg="j2_driver" type="usb_cam.py" name="usb_cam" output="screen">
+    </node>
+
+    <!-- peripheral_control -->
+    <node pkg="peripheral_control" type="peripheral_control.py" name="pp_control" output="screen">
+        <param name="port"               type = "str"    value="/dev/ttyUSB0"/>
+        <!--<param name="port"               type = "str"    value="/dev/ttyTHS1"/>-->
+        <param name="baud"               type = "int"    value="115200"/>
+    </node>
+
+    <!-- circle_detect -->
+    <node pkg="gogogo" type="circle_red.py" name="circle_red" output="screen">
+    </node>
+    <node pkg="gogogo" type="circle_green.py" name="circle_green" output="screen">
+    </node>
+    <node pkg="gogogo" type="circle_blue.py" name="circle_blue" output="screen">
+    </node>
+    <node pkg="gogogo" type="circle_all.py" name="circle_all" output="screen">
+    </node>
+    
+    <!-- oled_show -->
+    <node pkg="gogogo" type="oled.py" name="oled" output="screen">
+    </node>
+
+    <!-- j2run -->
+    <node pkg="gogogo" type="j2run_win.py" name="j2runwin" output="screen">
+    </node>
+
+</launch>
